@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Couchbase MCP Server demo using the OpenAI Agents SDK, Nebius, and the travel-sample inventory dataset."
+    />
+    <meta property="og:title" content="Couchbase MCP Server" />
+    <meta
+      property="og:description"
+      content="Ask natural-language travel questions and let an OpenAI Agents SDK agent query Couchbase through MCP."
+    />
+    <meta property="og:image" content="assets/couchbase-mcp-hero.png" />
+    <title>Couchbase MCP Server</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="Couchbase MCP Server home">
+          <span class="brand-mark"><i data-lucide="database"></i></span>
+          <span>Couchbase MCP Server</span>
+        </a>
+        <div class="nav-links">
+          <a href="#architecture">Architecture</a>
+          <a href="#tools">Tools</a>
+          <a href="#run">Run</a>
+          <a
+            class="icon-link"
+            href="https://github.com/tirth1263/couchbase-mcp-server"
+            aria-label="Open GitHub repository"
+          >
+            <i data-lucide="github"></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <span class="eyebrow"><i data-lucide="network"></i> MCP + Couchbase + Nebius</span>
+        <h1>Couchbase MCP Server</h1>
+        <p class="hero-copy">
+          A complete Python demo where an OpenAI Agents SDK assistant answers travel questions
+          by calling Couchbase tools over the Model Context Protocol.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/tirth1263/couchbase-mcp-server">
+            <i data-lucide="github"></i>
+            View Repository
+          </a>
+          <a class="button secondary" href="#run">
+            <i data-lucide="terminal"></i>
+            Quick Start
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="section" aria-label="Project highlights">
+        <div class="section-inner">
+          <div class="metrics">
+            <div class="metric">
+              <strong>5</strong>
+              <span>MCP tools for scoped Couchbase access</span>
+            </div>
+            <div class="metric">
+              <strong>SQL++</strong>
+              <span>Queries run in the inventory scope context</span>
+            </div>
+            <div class="metric">
+              <strong>stdio</strong>
+              <span>Simple local MCP transport for notebooks</span>
+            </div>
+            <div class="metric">
+              <strong>Nebius</strong>
+              <span>OpenAI-compatible model endpoint</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section white">
+        <div class="section-inner">
+          <div class="section-heading">
+            <h2>Natural language meets travel-sample data.</h2>
+            <p>
+              The project turns Couchbase into a tool surface an agent can reason over. It is
+              small enough to understand in one sitting, but structured like something you can
+              extend into a real data assistant.
+            </p>
+          </div>
+          <div class="grid">
+            <article class="card">
+              <span class="card-icon"><i data-lucide="notebook-tabs"></i></span>
+              <h3>Notebook-first demo</h3>
+              <p>
+                `main.ipynb` walks through the agent setup, MCP server lifecycle, sample
+                questions, and final responses.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-icon"><i data-lucide="shield-check"></i></span>
+              <h3>Read-only by default</h3>
+              <p>
+                SQL++ mutation statements are blocked unless you explicitly opt in with an
+                environment variable.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-icon"><i data-lucide="cloud-cog"></i></span>
+              <h3>Nebius-ready model path</h3>
+              <p>
+                Uses an OpenAI-compatible chat completions model configuration for Nebius-hosted
+                LLMs.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="architecture">
+        <div class="section-inner architecture">
+          <div>
+            <div class="section-heading">
+              <h2>Agent runtime with a clean MCP boundary.</h2>
+              <p>
+                The agent does not import Couchbase code directly. It discovers and calls tools
+                through MCP, while the server owns credentials, query context, and safety checks.
+              </p>
+            </div>
+            <div class="flow">
+              <div class="flow-step">
+                <i data-lucide="message-square-text"></i>
+                <div>
+                  <strong>User asks a travel question</strong>
+                  <p>Hotels, airports, airlines, routes, or landmarks can be queried naturally.</p>
+                </div>
+              </div>
+              <div class="flow-step">
+                <i data-lucide="bot"></i>
+                <div>
+                  <strong>Agent selects an MCP tool</strong>
+                  <p>The OpenAI Agents SDK manages the tool loop and final answer generation.</p>
+                </div>
+              </div>
+              <div class="flow-step">
+                <i data-lucide="database-zap"></i>
+                <div>
+                  <strong>Couchbase returns scoped results</strong>
+                  <p>The server applies the `travel-sample.inventory` query context.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="code-panel" aria-label="Example command">
+            <pre><span class="comment"># Install and configure</span>
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[notebook]"
+cp .env.example .env
+
+<span class="comment"># Run the notebook</span>
+jupyter lab main.ipynb
+
+<span class="comment"># Or ask from the CLI</span>
+couchbase-agent-demo \
+  <span class="accent">"List the top 5 hotels by aggregate rating."</span></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section white" id="tools">
+        <div class="section-inner">
+          <div class="section-heading">
+            <h2>Tooling surface</h2>
+            <p>
+              The MCP server exposes a compact set of database tools designed for the
+              `travel-sample` bucket and the `inventory` scope.
+            </p>
+          </div>
+          <div class="tools">
+            <div class="tool">
+              <strong>connection summary</strong>
+              <span>Shows non-secret runtime configuration.</span>
+            </div>
+            <div class="tool">
+              <strong>scopes and collections</strong>
+              <span>Discovers available Couchbase collections.</span>
+            </div>
+            <div class="tool">
+              <strong>SQL++ query</strong>
+              <span>Runs bounded queries in the configured scope.</span>
+            </div>
+            <div class="tool">
+              <strong>document lookup</strong>
+              <span>Fetches one document by collection and ID.</span>
+            </div>
+            <div class="tool">
+              <strong>sample queries</strong>
+              <span>Gives the agent known-good SQL++ examples.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="run">
+        <div class="section-inner split">
+          <div class="callout">
+            <h2>Bring your own Couchbase and Nebius keys.</h2>
+            <p>
+              The repo includes `.env.example` with the exact variables expected by the server.
+              Keep real secrets local, load the `travel-sample` bucket, and start with read-only
+              credentials.
+            </p>
+            <a class="button primary" href="https://github.com/tirth1263/couchbase-mcp-server">
+              <i data-lucide="book-open"></i>
+              Read the README
+            </a>
+          </div>
+          <div class="code-panel" aria-label="Environment template">
+            <pre>COUCHBASE_HOST=couchbases://cb.example.cloud.couchbase.com
+COUCHBASE_BUCKET_NAME=travel-sample
+COUCHBASE_SCOPE_NAME=inventory
+COUCHBASE_USERNAME=your_couchbase_username
+COUCHBASE_PASSWORD=your_couchbase_password
+
+NEBIUS_API_KEY=your_nebius_api_key
+NEBIUS_BASE_URL=https://api.studio.nebius.ai/v1/
+NEBIUS_MODEL=meta-llama/Meta-Llama-3.1-8B-Instruct
+
+COUCHBASE_ALLOW_MUTATIONS=false</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>Couchbase MCP Server by Tirth Rank</span>
+        <a href="https://github.com/tirth1263/couchbase-mcp-server">github.com/tirth1263/couchbase-mcp-server</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
